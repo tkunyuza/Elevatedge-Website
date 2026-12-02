@@ -75,7 +75,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <div className="mt-14 grid max-w-2xl grid-cols-3 gap-5 border-t border-white/15 pt-7">
-              <div><strong className="block text-2xl text-[#d6ba77]">11+</strong><span className="text-xs text-white/55">Training areas</span></div>
+              <div><strong className="block text-2xl text-[#d6ba77]">6+</strong><span className="text-xs text-white/55">Training programmes</span></div>
               <div><strong className="block text-2xl text-[#d6ba77]">SA-wide</strong><span className="text-xs text-white/55">Delivery reach</span></div>
               <div><strong className="block text-2xl text-[#d6ba77]">Hybrid</strong><span className="text-xs text-white/55">Learning options</span></div>
             </div>
@@ -173,16 +173,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-          <section className="bg-[#071d2e] py-24 text-white">
-              <div className="mx-auto max-w-5xl px-5 text-center lg:px-8">
-                  <p className="eyebrow !text-[#d6ba77]">Client perspective</p>
-                  <blockquote className="mt-8 text-3xl font-medium leading-snug tracking-[-0.035em] sm:text-4xl">
-                      ...
-                  </blockquote>
-                  <p className="mt-7 text-sm font-bold text-white/60">...</p>
-              </div>
-          </section>
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
