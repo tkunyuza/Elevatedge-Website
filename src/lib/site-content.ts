@@ -37,13 +37,16 @@ export type SiteProgramme = {
     duration: string
     deliveryMethod: string[]
     accreditation?: string | null
+    topics?: string[] | null
 }
 
-// ---- PLACEHOLDER DATA: replace with your real content ----
-// Set to true to show the sample data again while testing
+// Switches: set to true to show the data, false to show the "coming soon" notice
 const SHOW_SAMPLE_EVENTS = false
-const SHOW_SAMPLE_PROGRAMMES = false
+const SHOW_PROGRAMMES = true
 const SHOW_SAMPLE_SPEAKERS = false
+
+// ---- SAMPLE DATA (events and speakers are still placeholders) ----
+
 const speakers: SiteSpeaker[] = [
     {
         id: "speaker-1",
@@ -65,6 +68,7 @@ const speakers: SiteSpeaker[] = [
     },
 ]
 
+// Ticket prices are in ZAR, excluding VAT. One standard booking per event.
 const events: SiteEvent[] = [
     {
         id: "event-1",
@@ -75,7 +79,7 @@ const events: SiteEvent[] = [
         startDate: "2027-03-18",
         endDate: "2027-03-19",
         venue: "Sandton Convention Centre",
-        address: "Sandton, Johannesburg",
+        address: "161 Maude Street, Sandton, Johannesburg",
         summary: "Two days of practical leadership training for managers and executives.",
         description: "Placeholder description.\n\nReplace this with the full event overview.",
         image: null,
@@ -86,66 +90,101 @@ const events: SiteEvent[] = [
             { time: "09:00", item: "Opening keynote" },
             { time: "11:00", item: "Breakout workshops" },
         ],
-        tickets: [
-            { name: "Standard", price: 3500, availableSeats: 120, description: "General admission" },
-            { name: "VIP", price: 6500, availableSeats: 30, description: "Front seating and networking dinner" },
-        ],
+        tickets: [{ name: "Standard", price: 15999, availableSeats: 120, description: "Full programme attendance" }],
     },
     {
         id: "event-2",
-        title: "Workplace Wellness Workshop",
-        slug: "workplace-wellness-workshop",
+        title: "Workplace Relations Workshop",
+        slug: "workplace-relations-workshop",
         eventType: "Workshop",
-        format: "Hybrid",
-        startDate: "2027-05-06",
-        endDate: null,
-        venue: "Cape Town International Convention Centre",
-        address: "Cape Town",
-        summary: "A one-day workshop on employee wellbeing and productivity.",
+        format: "In person",
+        startDate: "2027-05-18",
+        endDate: "2027-05-20",
+        venue: "Gallagher Convention Centre",
+        address: "19 Richards Drive, Halfway House, Midrand",
+        summary: "A three-day workshop on employee relations, conflict management and compliance.",
         description: "Placeholder description.\n\nReplace this with the full event overview.",
         image: null,
         speakers: [speakers[0]],
-        topics: [{ topic: "Burnout prevention" }, { topic: "Healthy workplace culture" }],
+        topics: [{ topic: "Conflict management" }, { topic: "Grievance and disciplinary procedures" }],
         agenda: [],
-        tickets: [{ name: "Standard", price: 1800, availableSeats: 80, description: "General admission" }],
+        tickets: [{ name: "Standard", price: 12999, availableSeats: 80, description: "Full programme attendance" }],
     },
 ]
+
+// ---- REAL PROGRAMMES: edit delivery methods to match what you offer ----
 
 const programmes: SiteProgramme[] = [
     {
         id: "prog-1",
-        title: "Supervisory Skills Programme",
-        slug: "supervisory-skills",
-        category: "Leadership",
-        overview: "Placeholder overview. Replace with the real programme description.",
-        objectives: [{ objective: "Lead teams with confidence" }, { objective: "Manage performance fairly" }],
-        audience: "New and aspiring supervisors",
-        duration: "3 days",
-        deliveryMethod: ["In person", "On site"],
+        title: "Sexual Harassment Prevention Training",
+        slug: "sexual-harassment-prevention",
+        category: "Employee Relations",
+        overview: "Equip your people to recognise, prevent and respond to sexual harassment, and build a workplace where everyone feels safe to speak up.",
+        topics: ["What counts as sexual harassment", "Employer duties and employee rights", "Reporting and complaint procedures", "Creating a culture of respect"],
+        audience: "All employees, managers and HR teams",
+        duration: "2 days",
+        deliveryMethod: ["In person", "On site", "Online"],
         accreditation: null,
     },
     {
         id: "prog-2",
-        title: "Effective Communication at Work",
-        slug: "effective-communication",
-        category: "Professional skills",
-        overview: "Placeholder overview. Replace with the real programme description.",
-        objectives: [{ objective: "Communicate clearly and professionally" }],
-        audience: "All staff",
-        duration: "1 day",
-        deliveryMethod: ["In person", "Online"],
+        title: "Diversity, Equity & Inclusion",
+        slug: "diversity-equity-inclusion",
+        category: "Employee Relations",
+        overview: "Build teams where difference is valued and fairness is practised, with practical tools for inclusive decisions, behaviour and policy.",
+        topics: ["Understanding bias and its impact", "Anti-discrimination principles", "Inclusive leadership and communication", "Embedding equity in workplace practice"],
+        audience: "Leaders, managers, HR practitioners and teams",
+        duration: "2 days",
+        deliveryMethod: ["In person", "On site", "Online"],
         accreditation: null,
     },
     {
         id: "prog-3",
-        title: "Change Management Essentials",
-        slug: "change-management",
-        category: "Organisational development",
-        overview: "Placeholder overview. Replace with the real programme description.",
-        objectives: [{ objective: "Guide teams through change" }],
-        audience: "Managers and HR professionals",
+        title: "Conflict Management",
+        slug: "conflict-management",
+        category: "Employee Relations",
+        overview: "Learn why workplace conflict arises and how to resolve it early, fairly and constructively, before it becomes a formal dispute.",
+        topics: ["Causes and types of workplace conflict", "Resolution, mediation and negotiation skills", "Managing difficult conversations", "Preventing escalation"],
+        audience: "Supervisors, managers and HR officers",
+        duration: "3 days",
+        deliveryMethod: ["In person", "On site", "Online"],
+        accreditation: null,
+    },
+    {
+        id: "prog-4",
+        title: "Recruitment & Selection",
+        slug: "recruitment-selection",
+        category: "Employee Relations",
+        overview: "Hire with confidence through fair, consistent and legally sound recruitment practices that attract and secure the right people.",
+        topics: ["Planning and advertising vacancies", "Structured, fair interviewing", "Avoiding discrimination in selection", "Onboarding and early retention"],
+        audience: "HR officers, line managers and hiring panels",
         duration: "2 days",
-        deliveryMethod: ["In person"],
+        deliveryMethod: ["In person", "On site", "Online"],
+        accreditation: null,
+    },
+    {
+        id: "prog-5",
+        title: "Employee Engagement & Motivation",
+        slug: "employee-engagement",
+        category: "Employee Relations",
+        overview: "Understand what drives commitment and performance, and put practical engagement and recognition practices to work in your teams.",
+        topics: ["Key drivers of engagement", "Recognition and reward approaches", "Building a positive work environment", "Measuring engagement with surveys"],
+        audience: "Managers, team leaders and HR professionals",
+        duration: "2 days",
+        deliveryMethod: ["In person", "On site", "Online"],
+        accreditation: null,
+    },
+    {
+        id: "prog-6",
+        title: "Compliance & Risk Management",
+        slug: "compliance-risk-management",
+        category: "Employee Relations",
+        overview: "Strengthen your grip on workplace law and procedure, from grievances and discipline to investigations, so risk is managed before it becomes cost.",
+        topics: ["Employment law basics and employer responsibilities", "Grievance and disciplinary procedures", "Investigating complaints fairly", "Documentation, reporting and policy development"],
+        audience: "HR managers, employee relations specialists and senior managers",
+        duration: "3 days",
+        deliveryMethod: ["In person", "On site", "Online"],
         accreditation: null,
     },
 ]
@@ -165,7 +204,7 @@ export async function getEventById(id: string): Promise<SiteEvent | null> {
 }
 
 export async function getProgrammes(limit = 30): Promise<SiteProgramme[]> {
-    return SHOW_SAMPLE_PROGRAMMES ? programmes.slice(0, limit) : []
+    return SHOW_PROGRAMMES ? programmes.slice(0, limit) : []
 }
 
 export async function getSpeakers(limit = 20): Promise<SiteSpeaker[]> {

@@ -13,7 +13,7 @@ export default async function TrainingPage() {
       <PageHero eyebrow="Training & development" title="Build skills that change how work gets done." copy="Explore practical learning programmes for leaders, managers, HR teams and employees. Every module can be delivered on-site, virtually or as part of a tailored development journey." />
       <section className="bg-[#f5f7f6] py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-                  <div className={`flex flex-wrap gap-2 ${programmes.length ? "" : "hidden"}`}>
+                  <div className={`flex flex-wrap gap-2 ${categories.length > 1 ? "" : "hidden"}`}>
             <span className="rounded-full bg-[#071d2e] px-4 py-2 text-xs font-bold text-white">All programmes</span>
             {categories.map((category) => <span className="rounded-full border border-[#102d3d]/15 bg-white px-4 py-2 text-xs font-bold text-[#60717c]" key={category}>{category}</span>)}
           </div>
@@ -26,7 +26,8 @@ export default async function TrainingPage() {
                     <span className="text-sm font-extrabold text-[#d6ba77]">{String(index + 1).padStart(2, "0")}</span>
                   </div>
                   <h2 className="mt-8 text-2xl font-semibold tracking-[-.035em] text-[#071d2e]">{programme.title}</h2>
-                  <p className="mt-4 text-sm leading-7 text-[#60717c]">{programme.overview}</p>
+                      <p className="mt-4 text-sm leading-7 text-[#60717c]">{programme.overview}</p>
+                      {programme.topics?.length ? <ul className="mt-5 space-y-2 text-sm text-[#3c4d58]">{programme.topics.map((topic) => <li className="flex gap-2" key={topic}><Icon className="mt-0.5 size-4 shrink-0 text-[#07979a]" name="check" />{topic}</li>)}</ul> : null}
                   <div className="mt-auto grid gap-3 border-t border-[#102d3d]/10 pt-6 text-xs font-bold text-[#3c4d58]">
                     <span className="flex items-center gap-2"><Icon className="size-4 text-[#07979a]" name="clock" />{programme.duration}</span>
                     <span className="flex items-center gap-2"><Icon className="size-4 text-[#07979a]" name="users" />{programme.audience}</span>

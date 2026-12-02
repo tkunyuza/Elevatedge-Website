@@ -8,7 +8,7 @@ import ComingSoon from "@/components/ComingSoon"
 const services = [
   {
     number: "01",
-    title: "Workplace Training",
+    title: "Training areas and 6 Training programmes",
     copy: "Practical, role-relevant programmes designed to improve capability, conduct and performance.",
   },
   {
