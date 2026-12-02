@@ -1,6 +1,7 @@
 "use server"
 
 import { redirect } from "next/navigation"
+import { Resend } from "resend"
 import { getEventById } from "@/lib/site-content"
 
 function requiredText(formData: FormData, key: string, max = 2000) {
@@ -24,21 +25,53 @@ function email(formData: FormData) {
     return value
 }
 
+async function sendNotification(subject: string, replyTo: string, fields: Record<string, string | number | undefined>) {
+    const body = Object.entries(fields)
+        .filter(([, value]) => value !== undefined && value !== "")
+        .map(([label, value]) => `${label}: ${value}`)
+        .join("\n")
+
+    const apiKey = process.env.RESEND_API_KEY
+    const to = process.env.ENQUIRY_TO_EMAIL
+    if (!apiKey || !to) {
+        console.warn("RESEND_API_KEY or ENQUIRY_TO_EMAIL is missing. Email not sent.\n" + body)
+        return
+    }
+
+    const resend = new Resend(apiKey)
+    const { error } = await resend.emails.send({
+        from: "Elevate Edge Website <onboarding@resend.dev>",
+        to,
+        replyTo,
+        subject,
+        text: body,
+    })
+    if (error) {
+        console.error("Email failed:", error)
+        throw new Error("We could not send your message. Please try again or contact us directly.")
+    }
+}
+
 export async function submitEnquiry(formData: FormData) {
     const type = requiredText(formData, "type", 40)
     if (!["General enquiry", "Corporate training", "Speaker enquiry"].includes(type)) throw new Error("Invalid enquiry type.")
 
-    const enquiry = {
-        type,
-        organisation: optionalText(formData, "organisation"),
-        contactName: requiredText(formData, "contactName", 120),
-        email: email(formData),
-        telephone: optionalText(formData, "telephone", 40),
-        industry: optionalText(formData, "industry", 120),
-        requirements: requiredText(formData, "requirements", 4000),
-    }
-    // TODO: send by email or save to a database. For now it only logs.
-    console.log("New enquiry:", enquiry)
+    const contactName = requiredText(formData, "contactName", 120)
+    const senderEmail = email(formData)
+
+    await sendNotification(`New ${type.toLowerCase()} from ${contactName}`, senderEmail, {
+        Type: type,
+        Name: contactName,
+        Email: senderEmail,
+        Telephone: optionalText(formData, "telephone", 40),
+        Organisation: optionalText(formData, "organisation"),
+        Industry: optionalText(formData, "industry", 120),
+        "Number of employees": optionalText(formData, "employeeCount", 6),
+        "Preferred topics": optionalText(formData, "preferredTopics", 500),
+        "Preferred date": optionalText(formData, "preferredDate", 40),
+        Location: optionalText(formData, "location", 200),
+        Requirements: requiredText(formData, "requirements", 4000),
+    })
     redirect("/thank-you")
 }
 
@@ -56,17 +89,22 @@ export async function submitBooking(formData: FormData) {
     const paymentMethod = requiredText(formData, "paymentMethod", 30)
     if (!["PayFast", "Yoco", "Ozow", "EFT"].includes(paymentMethod)) throw new Error("Invalid payment method.")
 
-    const booking = {
-        event: event.title,
-        ticketCategory,
-        quantity,
-        contactName: requiredText(formData, "contactName", 120),
-        email: email(formData),
-        paymentMethod,
-        total: ticket.price * quantity,
-    }
-    // TODO: save booking and take payment. For now it only logs.
-    console.log("New booking:", booking)
+    const contactName = requiredText(formData, "contactName", 120)
+    const senderEmail = email(formData)
     const reference = `EE-${Date.now().toString(36).toUpperCase()}`
+
+    await sendNotification(`New booking ${reference}: ${event.title}`, senderEmail, {
+        Reference: reference,
+        Event: event.title,
+        Ticket: ticketCategory,
+        Quantity: quantity,
+        "Total (excl. VAT)": `R ${(ticket.price * quantity).toLocaleString("en-ZA")}`,
+        "Payment method": paymentMethod,
+        Name: contactName,
+        Email: senderEmail,
+        Telephone: optionalText(formData, "telephone", 40),
+        Organisation: optionalText(formData, "organisation", 150),
+        "Billing address": optionalText(formData, "billingAddress", 500),
+    })
     redirect(`/booking/confirmation?reference=${encodeURIComponent(reference)}`)
 }
