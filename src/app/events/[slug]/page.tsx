@@ -48,11 +48,11 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     </div>
                     <aside>
                         <div className="panel sticky top-28 overflow-hidden">
-                            <div className="bg-[#071d2e] p-7 text-white"><p className="text-xs uppercase tracking-widest text-white/50">Secure your place</p><p className="mt-2 text-3xl font-semibold">From R {firstTicket?.price.toLocaleString("en-ZA")}</p><p className="mt-2 text-xs text-white/55">Prices in ZAR. VAT details to be confirmed.</p></div>
+                            <div className="bg-[#071d2e] p-7 text-white"><p className="text-xs uppercase tracking-widest text-white/50">Secure your place</p><p className="mt-2 text-3xl font-semibold">From R {firstTicket?.price.toLocaleString("en-ZA")}</p><p className="mt-2 text-xs text-white/55">Prices in ZAR, excluding VAT.</p></div>
                             <div className="p-7">
                                 <div className="space-y-4 text-sm"><p className="flex gap-3"><Icon className="size-5 text-[#07979a]" name="calendar" /><span><strong className="block">Date</strong>{formatEventDate(event.startDate)}</span></p><p className="flex gap-3"><Icon className="size-5 text-[#07979a]" name="location" /><span><strong className="block">Venue</strong>{event.venue}</span></p><p className="flex gap-3"><Icon className="size-5 text-[#07979a]" name="users" /><span><strong className="block">Availability</strong>{firstTicket?.availableSeats ?? 0} seats in first category</span></p></div>
                                 <Link className="btn-primary mt-7 w-full" href={`/booking?event=${event.slug}`}>Book your seat <Icon className="size-4" name="arrow" /></Link>
-                                <a className="mt-3 flex items-center justify-center gap-2 text-xs font-extrabold text-[#07979a]" href="https://wa.me/?text=Hello%20Elevate%20Edge.%20I%20have%20a%20question%20about%20an%20upcoming%20event."><Icon className="size-4" name="whatsapp" />Ask on WhatsApp</a>
+                                <a className="mt-3 flex items-center justify-center gap-2 text-xs font-extrabold text-[#07979a]" href="https://wa.me/27823246306?text=Hello%20Elevate%20Edge.%20I%20have%20a%20question%20about%20an%20upcoming%20event."><Icon className="size-4" name="whatsapp" />Ask on WhatsApp</a>
                             </div>
                         </div>
                     </aside>

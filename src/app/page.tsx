@@ -175,15 +175,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#071d2e] py-24 text-white">
-        <div className="mx-auto max-w-5xl px-5 text-center lg:px-8">
-          <p className="eyebrow !text-[#d6ba77]">Client perspective</p>
-          <blockquote className="mt-8 text-3xl font-medium leading-snug tracking-[-0.035em] sm:text-4xl">
-            “Elevate Edge created a learning environment where difficult workplace conversations became constructive, practical and genuinely energising.”
-          </blockquote>
-          <p className="mt-7 text-sm font-bold text-white/60">Sample testimonial — client details to be confirmed</p>
-        </div>
-      </section>
+          <section className="bg-[#071d2e] py-24 text-white">
+              <div className="mx-auto max-w-5xl px-5 text-center lg:px-8">
+                  <p className="eyebrow !text-[#d6ba77]">Client perspective</p>
+                  <blockquote className="mt-8 text-3xl font-medium leading-snug tracking-[-0.035em] sm:text-4xl">
+                      ...
+                  </blockquote>
+                  <p className="mt-7 text-sm font-bold text-white/60">...</p>
+              </div>
+          </section>
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">

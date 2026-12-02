@@ -20,7 +20,7 @@ export function Header() {
           <p>Workplace training & professional development across South Africa</p>
           <div className="hidden items-center gap-5 sm:flex">
             <span className="flex items-center gap-2"><Icon className="size-3.5 text-[#d6ba77]" name="mail" />info@elevatedge.co.za</span>
-            <span className="flex items-center gap-2"><Icon className="size-3.5 text-[#d6ba77]" name="phone" />Contact number to be confirmed</span>
+            <span className="flex items-center gap-2"><Icon className="size-3.5 text-[#d6ba77]" name="phone" />082 324 6306</span>
           </div>
         </div>
       </div>
@@ -125,7 +125,7 @@ export function WhatsAppButton() {
     <a
       aria-label="Enquire on WhatsApp"
       className="fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-[#07979a] text-white shadow-xl transition hover:-translate-y-1 hover:bg-[#067f82]"
-      href="https://wa.me/?text=Hello%20Elevate%20Edge.%20I%20would%20like%20to%20enquire%20about%20your%20training%20programmes%20and%20upcoming%20conventions."
+      href="https://wa.me/27823246306?text=Hello%20Elevate%20Edge.%20I%20would%20like%20to%20enquire%20about%20your%20training%20programmes%20and%20upcoming%20conventions."
       rel="noreferrer"
       target="_blank"
     >
