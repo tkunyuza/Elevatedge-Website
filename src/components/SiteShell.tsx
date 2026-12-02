@@ -8,7 +8,6 @@ const navigation = [
   ["Training", "/training"],
   ["Events", "/events"],
   ["Speakers", "/speakers"],
-  ["Resources", "/resources"],
   ["Contact", "/contact"],
 ] as const
 
@@ -95,7 +94,6 @@ export function Footer() {
           <p className="eyebrow !text-[#d6ba77]">Company</p>
           <div className="mt-5 grid gap-3 text-sm text-white/70">
             <Link href="/about">About us</Link>
-            <Link href="/resources">Resources</Link>
             <Link href="/contact">Contact us</Link>
             <Link href="/admin">Staff admin</Link>
           </div>
