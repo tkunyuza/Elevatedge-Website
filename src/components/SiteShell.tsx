@@ -69,53 +69,46 @@ export function Header() {
 }
 
 export function Footer() {
-  return (
-    <footer className="bg-[#071d2e] text-white">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-8">
-        <div>
-          <Link className="flex items-center gap-3" href="/">
-                      <Image alt="Elevate Edge" className="h-14 w-14 object-contain" height={112} src="/images/elevate-edge-mark-white.png" width={112} />
-            <span className="text-xl font-extrabold tracking-[0.12em]">ELEVATE EDGE</span>
-          </Link>
-          <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
-            Empowering people and transforming workplaces through credible, practical and commercially relevant learning experiences.
-          </p>
-        </div>
-        <div>
-          <p className="eyebrow !text-[#d6ba77]">Explore</p>
-          <div className="mt-5 grid gap-3 text-sm text-white/70">
-            <Link href="/training">Training programmes</Link>
-            <Link href="/events">Seminars & conventions</Link>
-            <Link href="/speakers">Topics & speakers</Link>
-            <Link href="/corporate-training">Corporate solutions</Link>
-          </div>
-        </div>
-        <div>
-          <p className="eyebrow !text-[#d6ba77]">Company</p>
-          <div className="mt-5 grid gap-3 text-sm text-white/70">
-            <Link href="/about">About us</Link>
-            <Link href="/contact">Contact us</Link>
-            <Link href="/admin">Staff admin</Link>
-          </div>
-        </div>
-        <div>
-          <p className="eyebrow !text-[#d6ba77]">Stay in the know</p>
-          <p className="mt-5 text-sm leading-6 text-white/65">Receive new programme dates, events and workplace insights.</p>
-          <form className="mt-5 flex overflow-hidden rounded-xl bg-white">
-            <label className="sr-only" htmlFor="footer-email">Email address</label>
-            <input className="min-w-0 flex-1 px-4 text-sm text-[#071d2e] outline-none" id="footer-email" placeholder="you@company.co.za" type="email" />
-            <button className="bg-[#d6ba77] px-4 py-3 font-bold text-[#071d2e]" type="submit">Join</button>
-          </form>
-        </div>
-      </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between lg:px-8">
-          <p>© 2026 Elevate Edge. All rights reserved.</p>
-          <div className="flex flex-wrap gap-5"><span>Privacy policy</span><span>Terms & conditions</span><span>Refund & cancellation policy</span></div>
-        </div>
-      </div>
-    </footer>
-  )
+    return (
+        <footer className="bg-[#071d2e] text-white">
+            <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] lg:px-8">
+                <div>
+                    <Link className="flex items-center gap-3" href="/">
+                        <Image alt="Elevate Edge" className="h-14 w-14 object-contain" height={112} src="/images/elevate-edge-mark-white.png" width={112} />
+                        <span className="text-xl font-extrabold tracking-[0.12em]">ELEVATE EDGE</span>
+                    </Link>
+                    <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
+                        Empowering people and transforming workplaces through credible, practical and commercially relevant learning experiences.
+                    </p>
+                </div>
+                <div>
+                    <p className="eyebrow !text-[#d6ba77]">Explore</p>
+                    <div className="mt-5 grid gap-3 text-sm text-white/70">
+                        <Link href="/training">Training programmes</Link>
+                        <Link href="/events">Seminars & conventions</Link>
+                        <Link href="/speakers">Topics & speakers</Link>
+                        <Link href="/corporate-training">Corporate solutions</Link>
+                    </div>
+                </div>
+                <div>
+                    <p className="eyebrow !text-[#d6ba77]">Company</p>
+                    <div className="mt-5 grid gap-3 text-sm text-white/70">
+                        <Link href="/about">About us</Link>
+                        <Link href="/contact">Contact us</Link>
+                    </div>
+                </div>
+            </div>
+            <div className="border-t border-white/10">
+                <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between lg:px-8">
+                    <p>&copy; 2026 Elevate Edge. All rights reserved.</p>
+                    <div className="flex flex-wrap gap-5">
+                        <Link className="hover:text-white" href="/privacy">Privacy policy</Link>
+                        <Link className="hover:text-white" href="/terms">Terms & conditions</Link>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    )
 }
 
 export function WhatsAppButton() {
