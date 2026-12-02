@@ -48,7 +48,7 @@ export function Header() {
             ))}
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
-            <Link className="btn-secondary !px-4 !py-2.5" href="/account">My account</Link>
+            <Link className="btn-secondary !px-4 !py-2.5" href="/corporate-training">Corporate training</Link>
             <Link className="btn-primary !px-5 !py-2.5" href="/events">Book now</Link>
           </div>
           <details className="group relative lg:hidden">
