@@ -40,7 +40,10 @@ export type SiteProgramme = {
 }
 
 // ---- PLACEHOLDER DATA: replace with your real content ----
-
+// Set to true to show the sample data again while testing
+const SHOW_SAMPLE_EVENTS = false
+const SHOW_SAMPLE_PROGRAMMES = false
+const SHOW_SAMPLE_SPEAKERS = false
 const speakers: SiteSpeaker[] = [
     {
         id: "speaker-1",
@@ -148,23 +151,25 @@ const programmes: SiteProgramme[] = [
 ]
 
 export async function getEvents(limit = 12): Promise<SiteEvent[]> {
-    return events.slice(0, limit)
+    return SHOW_SAMPLE_EVENTS ? events.slice(0, limit) : []
 }
 
 export async function getEventBySlug(slug: string): Promise<SiteEvent | null> {
+    if (!SHOW_SAMPLE_EVENTS) return null
     return events.find((event) => event.slug === slug) ?? null
 }
 
 export async function getEventById(id: string): Promise<SiteEvent | null> {
+    if (!SHOW_SAMPLE_EVENTS) return null
     return events.find((event) => event.id === id) ?? null
 }
 
 export async function getProgrammes(limit = 30): Promise<SiteProgramme[]> {
-    return programmes.slice(0, limit)
+    return SHOW_SAMPLE_PROGRAMMES ? programmes.slice(0, limit) : []
 }
 
 export async function getSpeakers(limit = 20): Promise<SiteSpeaker[]> {
-    return speakers.slice(0, limit)
+    return SHOW_SAMPLE_SPEAKERS ? speakers.slice(0, limit) : []
 }
 
 export function mediaUrl(media: SiteMedia | string | null | undefined, fallback: string) {

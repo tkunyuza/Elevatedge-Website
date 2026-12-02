@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import Icon from "@/components/Icon"
 import { formatEventDate, getEvents, mediaUrl } from "@/lib/site-content"
-
+import ComingSoon from "@/components/ComingSoon"
 
 
 const services = [
@@ -142,10 +142,9 @@ export default async function HomePage() {
               </div>
             </article>
           ) : (
-            <div className="panel mt-12 p-12 text-center">
-              <h3 className="text-2xl font-bold">New event dates are being finalised</h3>
-              <p className="mt-3 text-[#60717c]">Contact our team for private workshops or join the newsletter for updates.</p>
-            </div>
+                          <div className="mt-12">
+                              <ComingSoon title="New events are being announced soon" message="Our upcoming seminars, conventions and workshops are being finalised. Get in touch and we will let you know as soon as dates are published." />
+                          </div>
           )}
         </div>
       </section>

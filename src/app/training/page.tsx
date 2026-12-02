@@ -2,7 +2,7 @@ import Link from "next/link"
 import Icon from "@/components/Icon"
 import { PageHero } from "@/components/SiteShell"
 import { getProgrammes } from "@/lib/site-content"
-
+import ComingSoon from "@/components/ComingSoon"
 
 export default async function TrainingPage() {
   const programmes = await getProgrammes()
@@ -13,7 +13,7 @@ export default async function TrainingPage() {
       <PageHero eyebrow="Training & development" title="Build skills that change how work gets done." copy="Explore practical learning programmes for leaders, managers, HR teams and employees. Every module can be delivered on-site, virtually or as part of a tailored development journey." />
       <section className="bg-[#f5f7f6] py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-wrap gap-2">
+                  <div className={`flex flex-wrap gap-2 ${programmes.length ? "" : "hidden"}`}>
             <span className="rounded-full bg-[#071d2e] px-4 py-2 text-xs font-bold text-white">All programmes</span>
             {categories.map((category) => <span className="rounded-full border border-[#102d3d]/15 bg-white px-4 py-2 text-xs font-bold text-[#60717c]" key={category}>{category}</span>)}
           </div>
@@ -36,7 +36,7 @@ export default async function TrainingPage() {
               ))}
             </div>
           ) : (
-            <div className="panel mt-10 p-12 text-center"><h2 className="text-2xl font-bold">Programme catalogue coming soon</h2><p className="mt-3 text-[#60717c]">Tell us what your organisation needs and we’ll recommend a tailored learning path.</p></div>
+                          <div className="mt-6"><ComingSoon title="Programme catalogue coming soon" message="Our full training programme catalogue is being finalised. Tell us what your organisation needs and we will recommend a tailored learning path." /></div>
           )}
         </div>
       </section>
