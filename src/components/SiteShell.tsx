@@ -27,14 +27,14 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-[#102d3d]/10 bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between px-5 lg:px-8">
           <Link className="flex items-center gap-3" href="/">
-            <Image
-              alt="Elevate Edge"
-              className="h-14 w-14 object-contain"
-              height={64}
-              priority
-              src="/images/elevate-edge-logo.png"
-              width={64}
-            />
+                      <Image
+                          alt="Elevate Edge"
+                          className="h-12 w-12 object-contain"
+                          height={96}
+                          priority
+                          src="/images/elevate-edge-mark.png"
+                          width={96}
+                      />
             <span className="leading-none">
               <span className="block text-lg font-extrabold tracking-[0.12em] text-[#071d2e]">ELEVATE</span>
               <span className="block text-[10px] font-bold tracking-[0.34em] text-[#07979a]">EDGE</span>
@@ -75,7 +75,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-8">
         <div>
           <Link className="flex items-center gap-3" href="/">
-            <Image alt="Elevate Edge" className="h-14 w-14 rounded-xl bg-white object-contain p-1" height={56} src="/images/elevate-edge-logo.png" width={56} />
+                      <Image alt="Elevate Edge" className="h-14 w-14 object-contain" height={112} src="/images/elevate-edge-mark-white.png" width={112} />
             <span className="text-xl font-extrabold tracking-[0.12em]">ELEVATE EDGE</span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
