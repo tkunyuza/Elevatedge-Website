@@ -40,7 +40,7 @@ async function sendNotification(subject: string, replyTo: string, fields: Record
 
     const resend = new Resend(apiKey)
     const { error } = await resend.emails.send({
-        from: "Elevate Edge Website <onboarding@resend.dev>",
+        from: "Elevate Edge <enquiries@elevatedge.co.za>",
         to,
         replyTo,
         subject,
