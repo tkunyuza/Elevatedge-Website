@@ -50,7 +50,7 @@ export default async function HomePage() {
           fill
           priority
           sizes="100vw"
-          src="/images/elevate-hero.png"
+          src="/images/elevate-banner.jpg"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,29,46,.98)_0%,rgba(7,29,46,.82)_42%,rgba(7,29,46,.18)_78%,rgba(7,29,46,.45)_100%)]" />
         <div className="relative mx-auto flex min-h-[760px] max-w-7xl items-center px-5 py-24 lg:px-8">
@@ -152,7 +152,7 @@ export default async function HomePage() {
       <section className="overflow-hidden bg-[#edf5f4] py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
           <div className="relative min-h-[520px] overflow-hidden rounded-[2rem]">
-            <Image alt="Leadership workshop facilitated by Elevate Edge" className="object-cover" fill sizes="(max-width: 1024px) 100vw, 45vw" src="/images/leadership-workshop.png" />
+                      <Image alt="Leadership workshop facilitated by Elevate Edge" className="object-cover" fill sizes="(max-width: 1024px) 100vw, 45vw" src="/images/elevate-workshop.jpg" />
             <div className="absolute bottom-6 left-6 right-6 rounded-2xl bg-white/95 p-6 backdrop-blur">
               <p className="text-3xl font-semibold tracking-[-.04em] text-[#071d2e]">Built for real workplaces.</p>
               <p className="mt-2 text-sm text-[#60717c]">Practical. Relevant. Human.</p>

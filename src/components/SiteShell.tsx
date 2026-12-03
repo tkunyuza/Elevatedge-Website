@@ -19,7 +19,7 @@ export function Header() {
           <p>Workplace training & professional development across South Africa</p>
           <div className="hidden items-center gap-5 sm:flex">
             <span className="flex items-center gap-2"><Icon className="size-3.5 text-[#d6ba77]" name="mail" />info@elevatedge.co.za</span>
-            <span className="flex items-center gap-2"><Icon className="size-3.5 text-[#d6ba77]" name="phone" />082 324 6306</span>
+            <span className="flex items-center gap-2"><Icon className="size-3.5 text-[#d6ba77]" name="phone" /><a href="tel:+27662047907">066 204 7907</a></span>
           </div>
         </div>
       </div>
