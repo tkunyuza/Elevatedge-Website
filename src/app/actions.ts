@@ -52,6 +52,39 @@ async function sendNotification(subject: string, replyTo: string, fields: Record
     }
 }
 
+async function sendAutoReply(to: string, name: string) {
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey) return
+
+    const body = [
+        `Hi ${name},`,
+        "",
+        "Thank you for contacting Elevate Edge. We have received your message and will respond as soon as we can.",
+        "",
+        "If your matter is urgent, you are welcome to call us on 066 204 7907 or message us on WhatsApp on 082 324 6306.",
+        "",
+        "Kind regards",
+        "Elevate Edge",
+        "info@elevatedge.co.za",
+        "",
+        "This is an automatic confirmation. Please reply to this email if you would like to add anything.",
+    ].join("\n")
+
+    try {
+        const resend = new Resend(apiKey)
+        const { error } = await resend.emails.send({
+            from: "Elevate Edge <enquiries@elevatedge.co.za>",
+            to,
+            replyTo: "info@elevatedge.co.za",
+            subject: "We have received your enquiry | Elevate Edge",
+            text: body,
+        })
+        if (error) console.error("Auto-reply failed:", error)
+    } catch (error) {
+        console.error("Auto-reply failed:", error)
+    }
+}
+
 export async function submitEnquiry(formData: FormData) {
     const type = requiredText(formData, "type", 40)
     if (!["General enquiry", "Corporate training", "Speaker enquiry"].includes(type)) throw new Error("Invalid enquiry type.")
@@ -72,6 +105,7 @@ export async function submitEnquiry(formData: FormData) {
         Location: optionalText(formData, "location", 200),
         Requirements: requiredText(formData, "requirements", 4000),
     })
+    await sendAutoReply(senderEmail, contactName)
     redirect("/thank-you")
 }
 
