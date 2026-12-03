@@ -45,12 +45,12 @@ export default async function HomePage() {
     <main>
       <section className="relative min-h-[760px] overflow-hidden bg-[#071d2e] text-white">
         <Image
-          alt="Corporate leaders attending an Elevate Edge convention"
-          className="object-cover object-[65%_center]"
-          fill
-          priority
-          sizes="100vw"
-          src="/images/elevate-banner.jpg"
+            alt="Elevate Edge facilitator presenting at a training session"
+            className="object-cover object-[88%_center] lg:object-[65%_center]"
+            fill
+            priority
+            sizes="100vw"
+            src="/images/elevate-banner.jpg"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,29,46,.98)_0%,rgba(7,29,46,.82)_42%,rgba(7,29,46,.18)_78%,rgba(7,29,46,.45)_100%)]" />
         <div className="relative mx-auto flex min-h-[760px] max-w-7xl items-center px-5 py-24 lg:px-8">
