@@ -16,6 +16,7 @@ const qualifications = [
     "Master of Business Administration (MBA)",
     "Master's in Labour Law and Employment Relations",
     "Admitted Advocate of the High Court",
+    "Candidate Doctorate in Business Management (DBM)",
 ]
 
 export default function AboutPage() {
