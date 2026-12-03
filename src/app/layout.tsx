@@ -19,6 +19,23 @@ export const metadata: Metadata = {
     openGraph: {
         title,
         description,
+        type: "website",
+        locale: "en_ZA",
+        siteName: "Elevate Edge",
+        images: [
+            {
+                url: "/images/og-image.jpg",
+                width: 1200,
+                height: 630,
+                alt: "Elevate Edge: Empowering people. Transforming workplaces.",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: ["/images/og-image.jpg"],
     },
 }
 
